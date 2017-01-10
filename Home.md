@@ -5,16 +5,18 @@ This is a replacement for the Alt-Tab behaviour on linux Cinnamon.
 The new version lists the Alt-Tab icons in a fixed, unchanging order. The user can
 optionally specify the sort order by setting an environment variable.
 
+##### Contents  
+(#Problem)[The Problem Statement]
+(#ClassAndTitle)[Determining class and title]
+(#SettingSortOrder)[Setting the sort order]
+(#Installation)[Installation]
+## Headers
+
 <ul>
-<li><a href="#Problem">The Problem Statement</a></li>
-<li><a href="#ClassAndTitle">Determining class and title</a>
-<li><a href="#SettingSortOrder">Setting the sort order</a></li>
-<li><a href="#Installation">Installation</a></li>
 </ul>
 
-<a class="anchor" href="#Problem">
+<a name="Problem" />
 ## The Problem Statement
-</a>
 
 On linux/Cinnamon (and windows), pressing &lt;alt&gt;&lt;tab&gt; pops up a list of active applications, allowing the user to
 navigate and select a window to switch to. When a different window is selected, the current window is pushed down, and
@@ -45,9 +47,8 @@ It's annoying as hell.
 This new version always presents the tasks in a fixed order. Additionally, the user can specify the sort order by
 setting an environment variable.
 
-<a class="anchor" href="#ClassAndTitle">
+<a name="ClassAndTitle" />
 ## Determining class and title
-</a>
 
 The new Alt-Tab behaviour is determined by the CLASS and TITLE of the application window.
 
@@ -72,9 +73,8 @@ wmctrl -l -x | awk '{ print substr($3,1+index($3,".")) }'
 
 ````
 
-<a class="anchor" href="#SettingSortOrder">
+<a name="SettingSortOrder" />
 ## Setting the sort order
-</a>
 
 The user can set the sort order using environment variables:
 
@@ -126,9 +126,8 @@ Example3:
 
 Alt-tab will sort by title, the default.
 
-<a class="anchor" href="#Installation">
+<a name="Installation" />
 ## Installation
-</a>
 
 1. Login as root
 2. cd /usr/share/cinnamon/js/ui/appSwitcher
