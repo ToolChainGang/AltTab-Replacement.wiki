@@ -7,8 +7,9 @@ optionally specify the sort order by setting an environment variable.
 
 <ul>
 <li><a href="#Problem">The Problem Statement</a></li>
-<li><a href="#usage">Usage</a>
-<li><a href="#examples">Examples</a></li>
+<li><a href="#ClassAndTitle">Determining class and title</a>
+<li><a href="#SettingSortOrder">Setting the sort order</a></li>
+<li><a href="#Installation">Installation</a></li>
 </ul>
 
 <a class="anchor" href="#Problem">
@@ -44,7 +45,9 @@ It's annoying as hell.
 This new version always presents the tasks in a fixed order. Additionally, the user can specify the sort order by
 setting an environment variable.
 
+<a class="anchor" href="#ClassAndTitle">
 ## Determining class and title
+</a>
 
 The new Alt-Tab behaviour is determined by the CLASS and TITLE of the application window.
 
@@ -69,7 +72,9 @@ wmctrl -l -x | awk '{ print substr($3,1+index($3,".")) }'
 
 ````
 
+<a class="anchor" href="#SettingSortOrder">
 ## Setting the sort order
+</a>
 
 The user can set the sort order using environment variables:
 
@@ -121,7 +126,9 @@ Example3:
 
 Alt-tab will sort by title, the default.
 
+<a class="anchor" href="#Installation">
 ## Installation
+</a>
 
 1. Login as root
 2. cd /usr/share/cinnamon/js/ui/appSwitcher
