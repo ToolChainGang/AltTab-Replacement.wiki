@@ -2,17 +2,17 @@
 
 This is a replacement for the Alt-Tab behaviour on linux Cinnamon.
 
-The new version lists the Alt-Tab icons in a fixed, unchanging order. Additionally, the user can
-specify the sort order by setting an environment variable.
+The new version lists the Alt-Tab icons in a fixed, unchanging order. The user can
+optionally specify the sort order by setting an environment variable.
 
 ## The Problem Statement
 
-On linux/Cinnamon (and windows), pressing <alt><tab> pops up a list of active applications, allowing the user to
+On linux/Cinnamon (and windows), pressing &lt;alt&gy;&lt;tab&gy; pops up a list of active applications, allowing the user to
 navigate and select a window to switch to. When a different window is selected, the current window is pushed down, and
 the new window comes forward.
 
 <img align="right" src="https://github.com/ToolChainGang/AltTab-Replacement/wiki/images/TaskOrder1.png">
-<br />
+<p />
 The problem is that alt-tab sorts the windows in least-recently-used order; meaning, the window you are in is the 1st
 position, the one you were in last is in 2nd position, and so on.
 
@@ -21,7 +21,7 @@ permutation engine. Selecting the 4th window puts the 1st window in 2nd place, t
 
 <img align="right" src="https://github.com/ToolChainGang/AltTab-Replacement/wiki/images/TaskOrder2.png">
 <img align="right" src="https://github.com/ToolChainGang/AltTab-Replacement/wiki/images/TaskOrder3.png">
-<br />
+<p />
 
 For example, if you simultaneously use an editor for source, a command window to build, and a third window for test
 (seeing the results), you cannot quickly switch between windows because the ordering is always different. You have to
@@ -120,6 +120,6 @@ Alt-tab will sort by title, the default.
 2. cd /usr/share/cinnamon/js/ui/appSwitcher
 3. cp appSwitcher.js appSwitcher.js.orig
 4. cp location-of-project-files/appSwitcher.js .
-5. Reboot window manager (usually ctrl-alt-esc)
+5. Reboot window manager (usually ctrl-alt-esc does this)
 
 Change "location-of-project-files" above with the directory where you downloaded the project file.
