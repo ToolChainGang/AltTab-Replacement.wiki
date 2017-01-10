@@ -5,7 +5,15 @@ This is a replacement for the Alt-Tab behaviour on linux Cinnamon.
 The new version lists the Alt-Tab icons in a fixed, unchanging order. The user can
 optionally specify the sort order by setting an environment variable.
 
+<ul>
+<li><a href="#Problem">The Problem Statement</a></li>
+<li><a href="#usage">Usage</a>
+<li><a href="#examples">Examples</a></li>
+</ul>
+
+<a class="anchor" href="#Problem">
 ## The Problem Statement
+</a>
 
 On linux/Cinnamon (and windows), pressing &lt;alt&gt;&lt;tab&gt; pops up a list of active applications, allowing the user to
 navigate and select a window to switch to. When a different window is selected, the current window is pushed down, and
