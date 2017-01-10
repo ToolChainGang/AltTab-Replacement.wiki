@@ -6,14 +6,10 @@ The new version lists the Alt-Tab icons in a fixed, unchanging order. The user c
 optionally specify the sort order by setting an environment variable.
 
 ##### Contents  
-(#Problem)[The Problem Statement]
-(#ClassAndTitle)[Determining class and title]
-(#SettingSortOrder)[Setting the sort order]
-(#Installation)[Installation]
-## Headers
-
-<ul>
-</ul>
+1. (#Problem)[The Problem Statement]
+2. (#ClassAndTitle)[Determining class and title]
+3. (#SettingSortOrder)[Setting the sort order]
+4. (#Installation)[Installation]
 
 <a name="Problem" />
 ## The Problem Statement
