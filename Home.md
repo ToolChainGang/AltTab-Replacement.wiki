@@ -2,8 +2,10 @@
 
 This is a replacement for the Alt-Tab behaviour on linux Cinnamon.
 
-This version lists the Alt-Tab icons in a fixed, unchanging order. The user can
-specify the sort order by setting an environment variable.
+This version of Alt-Tab lists the application icons in a fixed, unchanging order so that tapping Alt-Tab a
+fixed number of times always gets you to the same application. The user can specify the application order 
+with environment variables.
+
 
 Table of Contents
 =================
@@ -44,8 +46,8 @@ they go somewhere else and you have to stop, look, and recover.
 
 It's annoying as hell.
 
-This new version always presents the tasks in a fixed order. Additionally, the user can specify the sort order by
-setting an environment variable.
+This new version presents the tasks in a fixed, unchanging order. The user can use environment variables to specify
+the sort order.
 
 <hr width="100%">
 
@@ -57,7 +59,7 @@ The CLASS identifies the application, and will be something like "Firefox" or "N
 
 The TITLE identifies what the application is showing, such as a specific web page
 (Firefox) or directory (Nemo). The TITLE is the string shown in the taskbar, and will be something like
-"Google - Mozilla Firefox" (Firefox) or "Home" (Nemo), depending on what your application is showing.
+"Google - Mozilla Firefox" (for Firefox) or "Home" (for Nemo), depending on what your application is showing.
 
 To show all window classes and titles:
 
@@ -78,14 +80,13 @@ wmctrl -l -x | awk '{ print substr($3,1+index($3,".")) }'
 
 ## Setting the sort order
 
-Environment variables can be used to describe the sort order in the user's .profile file.
+Environment variables in the user's .profile file can define the sort order.
 
 1. In workspace n, the sort order is determined by "ALTTABORDERn" if this variable exists.
 2. Otherwise, the sort order is determined by "ALTTABORDER" if this variable exists.
 3. Otherwise, the windows are sorted by title.
 
-The ALTTABORDER variables contain a list of CLASS:TITLE specifiers. Multiple
-specifiers are separated by semicolon.
+The ALTTABORDER variables contain multiple CLASS:TITLE specifiers separated by semicolon.
 
 Workspaces are numbered from 1, not zero. The first (leftmost) workspace is "WORKSPACE1".
 
@@ -104,10 +105,11 @@ export ALTTABORDER2="Gnome-terminal:Edit;Gnome-terminal:Work;VirtualBox;Firefox;
 In WORKSPACE1 the alt-tab listing will have firefox leftmost (in first position), Nemo in 2nd position, the
 terminal in third position. Other windows will be to the right of the terminal.
 
-In WORKSPACE2 the alt-tab listing will have both terminals in the leftmost position, but the one titled "Edit" will
-come before (to the left) of the one titled "Work" will be in 2nd position, followed by VirtualBox, Firefox, and Nemo.
+In WORKSPACE2 the alt-tab listing will have both terminals leftmost, but the one titled "Edit" will
+come before (to the left) of the one titled "Work", in 2nd position. VirtualBox, Firefox, and Nemo will follow,
+then any unspecified windows.
 
-All other workspaces will be sorted by title (the default).
+Other workspaces will be sorted by title (the default).
 
 Example2:
 
