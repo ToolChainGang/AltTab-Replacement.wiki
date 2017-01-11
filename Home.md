@@ -5,13 +5,14 @@ This is a replacement for the Alt-Tab behaviour on linux Cinnamon.
 The new version lists the Alt-Tab icons in a fixed, unchanging order. The user can
 optionally specify the sort order by setting an environment variable.
 
-##### Contents  
-1. (#Problem)[The Problem Statement]
-2. (#ClassAndTitle)[Determining class and title]
-3. (#SettingSortOrder)[Setting the sort order]
-4. (#Installation)[Installation]
+Table of Contents
+=================
 
-<a name="Problem" />
+* [The Problem Statement](#the-problem-statement)
+* [Determining class and title](#determining-class-and-title)
+* [Setting the sort order](#setting-the-sort-order)
+* [Installation](#installation)
+
 ## The Problem Statement
 
 On linux/Cinnamon (and windows), pressing &lt;alt&gt;&lt;tab&gt; pops up a list of active applications, allowing the user to
@@ -43,7 +44,6 @@ It's annoying as hell.
 This new version always presents the tasks in a fixed order. Additionally, the user can specify the sort order by
 setting an environment variable.
 
-<a name="ClassAndTitle" />
 ## Determining class and title
 
 The new Alt-Tab behaviour is determined by the CLASS and TITLE of the application window.
@@ -69,7 +69,6 @@ wmctrl -l -x | awk '{ print substr($3,1+index($3,".")) }'
 
 ````
 
-<a name="SettingSortOrder" />
 ## Setting the sort order
 
 The user can set the sort order using environment variables:
@@ -122,7 +121,6 @@ Example3:
 
 Alt-tab will sort by title, the default.
 
-<a name="Installation" />
 ## Installation
 
 1. Login as root
