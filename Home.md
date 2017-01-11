@@ -144,7 +144,7 @@ Example4:
 
 ````bash
 #
-# No preference in window order
+# Workspace named "PERSONAL"
 #
 export ALT_TAB_PERSONAL="Thunderbird;Firefox;Nemo"
 
