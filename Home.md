@@ -2,8 +2,8 @@
 
 This is a replacement for the Alt-Tab behaviour on linux Cinnamon.
 
-The new version lists the Alt-Tab icons in a fixed, unchanging order. The user can
-optionally specify the sort order by setting an environment variable.
+This version lists the Alt-Tab icons in a fixed, unchanging order. The user can
+specify the sort order by setting an environment variable.
 
 Table of Contents
 =================
@@ -11,7 +11,10 @@ Table of Contents
 * [The Problem Statement](#the-problem-statement)
 * [Determining class and title](#determining-class-and-title)
 * [Setting the sort order](#setting-the-sort-order)
+* [Examples](#examples)
 * [Installation](#installation)
+
+<hr width="100%">
 
 ## The Problem Statement
 
@@ -44,17 +47,19 @@ It's annoying as hell.
 This new version always presents the tasks in a fixed order. Additionally, the user can specify the sort order by
 setting an environment variable.
 
+<hr width="100%">
+
 ## Determining class and title
 
-The new Alt-Tab behaviour is determined by the CLASS and TITLE of the application window.
+The Alt-Tab behaviour from this project is determined by the CLASS and TITLE of the application window.
 
-The CLASS identifies the application that is running, and will be something like "Firefox" or "Nemo".
+The CLASS identifies the application, and will be something like "Firefox" or "Nemo".
 
 The TITLE identifies what the application is showing, such as a specific web page
-(firefox) or directory (Nemo). It is the string shown in the taskbar, and will be something like
-"Google - Mozilla Firefox" or "Home", depending on what your application is doing at the time.
+(Firefox) or directory (Nemo). The TITLE is the string shown in the taskbar, and will be something like
+"Google - Mozilla Firefox" (Firefox) or "Home" (Nemo), depending on what your application is showing.
 
-To list the window classes and titles:
+To show all window classes and titles:
 
 ````bash
 #
@@ -69,18 +74,25 @@ wmctrl -l -x | awk '{ print substr($3,1+index($3,".")) }'
 
 ````
 
+<hr width="100%">
+
 ## Setting the sort order
 
-The user can set the sort order using environment variables:
+Environment variables can be used to describe the sort order in the user's .profile file.
 
 1. In workspace n, the sort order is determined by "ALTTABORDERn" if this variable exists.
 2. Otherwise, the sort order is determined by "ALTTABORDER" if this variable exists.
 3. Otherwise, the windows are sorted by title.
 
-The ALTTABORDER variables contain a list of CLASS:TITLE specifiers used to sort the windows. Multiple
+The ALTTABORDER variables contain a list of CLASS:TITLE specifiers. Multiple
 specifiers are separated by semicolon.
 
-Note: Workspaces are numbered from 1, not zero. The first (leftmost) workspace is "WORKSPACE1".
+Workspaces are numbered from 1, not zero. The first (leftmost) workspace is "WORKSPACE1".
+
+The variables are part of the user's original login, so changes must be made to the user's .profile file
+(and not, for example, the .bashrc file). After editing, log out and log back in for changes to take effect.
+
+## Examples
 
 Example1:
 
@@ -121,12 +133,16 @@ Example3:
 
 Alt-tab will sort by title, the default.
 
+<hr width="100%">
+
 ## Installation
+
+Make a backup copy of the original appSwitcher.js file (important!) and move the new file into place.
 
 1. Login as root
 2. cd /usr/share/cinnamon/js/ui/appSwitcher
 3. cp appSwitcher.js appSwitcher.js.orig
 4. cp location-of-project-files/appSwitcher.js .
-5. Reboot window manager (usually ctrl-alt-esc does this)
+5. Reboot window manager (usually ctrl-alt-esc will do this)
 
 Change "location-of-project-files" above with the directory where you downloaded the project file.
