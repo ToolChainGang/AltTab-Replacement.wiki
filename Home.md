@@ -164,7 +164,7 @@ Make a backup copy of the original appSwitcher.js file (important!) and move the
 1. Login as root
 2. cd /usr/share/cinnamon/js/ui/appSwitcher
 3. cp appSwitcher.js appSwitcher.js.orig
-4. cp location-of-project-files/appSwitcher.js .
+4. cp download-directory/appSwitcher.js .
 5. Reboot window manager (usually ctrl-alt-esc will do this)
 
-Change "location-of-project-files" above with the directory where you downloaded the project file.
+Change "download-directory" above to the directory you downloaded the project files to.
