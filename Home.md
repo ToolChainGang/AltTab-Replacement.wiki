@@ -14,6 +14,7 @@ Table of Contents
 * [Determining class and title](#determining-class-and-title)
 * [Setting the sort order](#setting-the-sort-order)
 * [Examples](#examples)
+* [Named Workspaces](#named-workspaces)
 * [Installation](#installation)
 
 <hr width="100%">
@@ -82,11 +83,11 @@ wmctrl -l -x | awk '{ print substr($3,1+index($3,".")) }'
 
 Environment variables in the user's .profile file can define the sort order.
 
-1. In workspace n, the sort order is determined by "ALTTABORDERn" if this variable exists.
-2. Otherwise, the sort order is determined by "ALTTABORDER" if this variable exists.
+1. In workspace n, the sort order is determined by "ALT_TAB_WORKSPACEn" if this variable exists.
+2. Otherwise, the sort order is determined by "ALT_TAB_ORDER" if this variable exists.
 3. Otherwise, the windows are sorted by title.
 
-The ALTTABORDER variables contain multiple CLASS:TITLE specifiers separated by semicolon.
+The ALT_TAB_xxxx variables contain multiple CLASS:TITLE specifiers separated by semicolon.
 
 Workspaces are numbered from 1, not zero. The first (leftmost) workspace is "WORKSPACE1".
 
@@ -98,8 +99,8 @@ The variables are part of the user's original login, so changes must be made to 
 Example1:
 
 ````bash
-export ALTTABORDER1="Firefox;Nemo;Gnome-terminal"
-export ALTTABORDER2="Gnome-terminal:Edit;Gnome-terminal:Work;VirtualBox;Firefox;Nemo"
+export ALT_TAB_WORKSPACE1="Firefox;Nemo;Gnome-terminal"
+export ALT_TAB_WORKSPACE2="Gnome-terminal:Edit;Gnome-terminal:Work;VirtualBox;Firefox;Nemo"
 ````
 
 In WORKSPACE1 the alt-tab listing will have firefox leftmost (in first position), Nemo in 2nd position, the
@@ -114,8 +115,8 @@ Other workspaces will be sorted by title (the default).
 Example2:
 
 ````bash
-export ALTTABORDER="Firefox;Nemo;Gnome-terminal"
-export ALTTABORDER2="Gnome-terminal:Edit;Gnome-terminal:Work;VirtualBox;Firefox;Nemo"
+export ALT_TAB_ORDER="Firefox;Nemo;Gnome-terminal"
+export ALT_TAB_WORKSPACE2="Gnome-terminal:Edit;Gnome-terminal:Work;VirtualBox;Firefox;Nemo"
 ````
 
 WORKSPACE2 Alt-Tab will be as described above.
@@ -129,11 +130,30 @@ Example3:
 #
 # No preference in window order
 #
-#export ALTTABORDER="Firefox;Nemo;Gnome-terminal"
+#export ALT_TAB_ORDER="Firefox;Nemo;Gnome-terminal"
 
 ````
 
 Alt-tab will sort by title, the default.
+
+## Named Workspaces
+
+If you have named your workspace, use "ALT_TAB_" with the new workspace name.
+
+Example4:
+
+````bash
+#
+# No preference in window order
+#
+export ALT_TAB_PERSONAL="Thunderbird;Firefox;Nemo"
+
+````
+
+The renamed workspace "PERSONAL" will show in the order Thunderbird -> Firefox -> Nemo
+
+All other workspaces will sort by title, the default.
+
 
 <hr width="100%">
 
